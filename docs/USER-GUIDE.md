@@ -1,5 +1,8 @@
 # Anti-Janjanator 5000
 
+This is **Disconnect-before-close prototype 4**, based on main v20. See
+PROTOTYPE.md for UI Automation behavior and validation limits.
+
 Open **Anti-Janjanator 5000.exe**, or double-click **Open Anti-Janjanator 5000.cmd**. Extract
 the ZIP first and keep all files together. This is a portable 64-bit Windows
 desktop app; no installer is needed. The C# and PowerShell source is included.
@@ -33,7 +36,9 @@ and restoration instructions are in FIRST-LAUNCH.md.
    account you use. The saved time can help identify it. If Split tunneling is off
    or uses Exclude mode, Refresh will enable Include mode automatically.
 3. Click **1. Close both apps**. It closes Discord (including its helpers) and
-   the Proton desktop client. It works without selecting a Proton account.
+   the Proton desktop client. Before closing Proton, this prototype opens its
+   Home screen, disconnects/cancels any connection, and verifies the disconnected
+   state. It works without selecting a Proton account.
 4. Once both apps are verified as exited, **2. Refresh split tunneling rules**
    becomes available. Click it to enable Include mode if needed and update the
    selected account's Included apps in one backed-up settings change.
@@ -68,8 +73,8 @@ action only closes apps. A successful Refresh, including when the rules are
 already current, starts the five-second wait.
 
 Proton's status refers to its desktop client. Its background VPN service is left
-running; this tool does not verify the connection's routing or automatically
-connect/disconnect the VPN directly. Proton follows its own auto-connect setting
+running. Step 1 requests disconnection through Proton's interface, but the tool
+does not verify traffic routing. Proton follows its own auto-connect setting
 when launched. Verify it is connected before reopening Discord.
 
 If a launch fails, read the error in Activity and retry that button. If you

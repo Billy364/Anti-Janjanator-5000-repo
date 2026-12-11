@@ -30,12 +30,6 @@ function Find-ProtonUiControl {
     if ($matches.Count -eq 1) { return $matches[0] }
 }
 
-function Test-ProtonUiButton {
-    param([object]$Window, [string]$AutomationId)
-    $button = Find-ProtonUiControl $Window $AutomationId
-    return $null -ne $button -and $button.Current.IsEnabled -and -not $button.Current.IsOffscreen
-}
-
 function Invoke-ProtonUiButton {
     param([string]$AutomationId)
     $window = Get-ProtonUiWindow
@@ -58,15 +52,27 @@ function Invoke-ProtonUiButton {
 function Get-ProtonUiState {
     $window = Get-ProtonUiWindow
     $status = Find-ProtonUiControl $window 'ProtectionTitle'
-    if ($null -eq $status) { throw 'Open Proton Home and sign in before retrying.' }
-    if (Test-ProtonUiButton $window 'ConnectionCardCancelButton') { return 'Connecting' }
-    if ($status.Current.Name -eq 'Protected' -and (Test-ProtonUiButton $window 'ConnectionCardDisconnectButton')) {
-        return 'Connected'
+    if ($null -eq $status -or $status.Current.IsOffscreen) { return 'Unknown' }
+
+    # Proton 5.1.9/5.1.10 bind these buttons' visibility to connection state.
+    # ProtectionTitle is localized and also changes with Advanced Kill Switch.
+    # Require exactly one visible, enabled connection button; text alone is
+    # never evidence that the tunnel has disconnected.
+    $states = [ordered]@{
+        ConnectionCardConnectButton = 'Disconnected'
+        ConnectionCardCancelButton = 'Connecting'
+        ConnectionCardDisconnectButton = 'Connected'
     }
-    if ($status.Current.Name -eq 'Unprotected' -and (Test-ProtonUiButton $window 'ConnectionCardConnectButton')) {
-        return 'Disconnected'
+    $visible = @()
+    foreach ($id in $states.Keys) {
+        $button = Find-ProtonUiControl $window $id
+        if ($null -ne $button -and -not $button.Current.IsOffscreen) {
+            if ($button.Current.ControlType -ne [Windows.Automation.ControlType]::Button) { return 'Unknown' }
+            $visible += [pscustomobject]@{ State=$states[$id]; Enabled=$button.Current.IsEnabled }
+        }
     }
-    throw 'Unknown Proton connection state. This prototype requires the English Proton 5.1.9 Home screen.'
+    if ($visible.Count -eq 1 -and $visible[0].Enabled) { return $visible[0].State }
+    return 'Unknown'
 }
 
 function Show-ProtonUi {
@@ -81,20 +87,32 @@ function Show-ProtonUi {
 }
 
 function Wait-ProtonUiState {
-    param([string]$Expected, [int]$TimeoutSeconds = 30)
+    param([string[]]$Expected, [int]$TimeoutSeconds = 30, [int]$StableSamples = 1)
     $timer = [Diagnostics.Stopwatch]::StartNew()
+    $stable = 0
+    $previous = 'Unknown'
+    $state = 'Unknown'
     do {
         # Reacquire each time. UI navigation can invalidate automation elements.
-        $state = Get-ProtonUiState
-        if ($state -eq $Expected) { return }
+        try { $state = Get-ProtonUiState }
+        catch [Windows.Automation.ElementNotAvailableException] { $state = 'Unknown' }
+        if ($Expected -contains $state) {
+            if ($state -eq $previous) { $stable++ } else { $stable = 1 }
+            if ($stable -ge $StableSamples) { return $state }
+        } else { $stable = 0 }
+        $previous = $state
+        if ($timer.Elapsed.TotalSeconds -ge $TimeoutSeconds) { break }
         Start-Sleep -Milliseconds 250
     } while ($timer.Elapsed.TotalSeconds -lt $TimeoutSeconds)
-    throw ('Proton did not reach ' + $Expected + '. Observe its Home screen before retrying.')
+    throw ('Could not verify Proton connection state (waiting for ' + ($Expected -join '/') +
+        '; last state: ' + $state + '). Open Proton Home, sign in, and resolve any dialogs, then retry. Proton was not forcibly closed.')
 }
 
 function Disconnect-ProtonUi {
-    $state = Get-ProtonUiState
+    # A visible main window does not mean its connection card has finished
+    # loading. Allow it to settle before deciding whether to Disconnect/Cancel.
+    $state = Wait-ProtonUiState -Expected @('Connected','Connecting','Disconnected') -TimeoutSeconds 10
     if ($state -eq 'Connected') { Invoke-ProtonUiButton 'ConnectionCardDisconnectButton' }
     elseif ($state -eq 'Connecting') { Invoke-ProtonUiButton 'ConnectionCardCancelButton' }
-    Wait-ProtonUiState 'Disconnected'
+    [void](Wait-ProtonUiState -Expected 'Disconnected' -StableSamples 2)
 }

@@ -4,8 +4,8 @@ These instructions apply to the entire Anti-Janjanator 5000 repository.
 This prototype is rebuilt from main v20. It adds UI disconnection only to
 step 1 before the original Proton client shutdown. Steps 2-4 and first-launch
 setup use the main workflow. Build output is
-dist/Anti-Janjanator-5000-Disconnect-Prototype-3 and
-dist/Anti-Janjanator-5000-Disconnect-Prototype-3.zip. See docs/PROTOTYPE.md.
+dist/Anti-Janjanator-5000-Disconnect-Prototype-4 and
+dist/Anti-Janjanator-5000-Disconnect-Prototype-4.zip. See docs/PROTOTYPE.md.
 Read [README.md](README.md), [the user guide](docs/USER-GUIDE.md), and
 [validation notes](docs/VALIDATION.md) before changing app behavior.
 
@@ -62,13 +62,14 @@ if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }
 
 The script compiles the C# interface for x64, embeds the header artwork and ICO,
 copies the required workers and documentation, and creates a portable ZIP.
-For the current v20 source, outputs are:
+For this prototype, outputs are:
 
-- `dist\Anti-Janjanator-5000\Anti-Janjanator 5000.exe`
-- `dist\Anti-Janjanator-5000\Open Anti-Janjanator 5000.cmd`
-- `dist\Anti-Janjanator-5000\UpdaterWorker.ps1`
-- `dist\Anti-Janjanator-5000\Update-DiscordRules.ps1`
-- `dist\Anti-Janjanator-5000-v20.zip`
+- `dist\Anti-Janjanator-5000-Disconnect-Prototype-4\Anti-Janjanator 5000.exe`
+- `dist\Anti-Janjanator-5000-Disconnect-Prototype-4\Open Anti-Janjanator 5000.cmd`
+- `dist\Anti-Janjanator-5000-Disconnect-Prototype-4\UpdaterWorker.ps1`
+- `dist\Anti-Janjanator-5000-Disconnect-Prototype-4\Update-DiscordRules.ps1`
+- `dist\Anti-Janjanator-5000-Disconnect-Prototype-4\Proton-Uia.ps1`
+- `dist\Anti-Janjanator-5000-Disconnect-Prototype-4.zip`
 
 Distribute the generated ZIP or the entire app folder, not just the EXE: the
 PowerShell workers must stay beside it. The build is unsigned. The

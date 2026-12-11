@@ -1,5 +1,7 @@
-Anti-Janjanator 5000 - Disconnect-before-close prototype 3 (20.3.0.0)
+Anti-Janjanator 5000 - Disconnect-before-close prototype 4 (20.4.0.0)
 Based on main v20. Step 1 disconnects Proton through UI Automation before normal shutdown.
+Waits for the connection card to load; uses connection buttons instead of English status text.
+Requires two consecutive disconnected observations before normal Proton shutdown.
 Steps 2-4, first-time setup, interface, and auto-connect behavior use the main-branch version.
 Shutdown rescans for replacement Discord processes and known retired helpers.
 Verifies one full second without matching processes before reporting success.

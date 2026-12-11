@@ -1,5 +1,15 @@
 # Changelog
 
+## Disconnect-before-close prototype 4
+
+- Recognize Proton's connection state by its unique visible, enabled connection
+  button rather than exact English Protected/Unprotected text.
+- Allow up to 10 seconds for the Home connection card to load, reacquire stale
+  UI elements, and tolerate intermediate unknown states while disconnecting.
+- Require two consecutive disconnected observations before normal shutdown.
+  Persistent unknown or ambiguous states still stop step 1 and permit retry.
+- Check the connection-control bindings against official Proton 5.1.10 source.
+
 ## Disconnect-before-close prototype 3
 
 - Rebuild from main v20 and replace the previous UI Automation prototype.

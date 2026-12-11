@@ -1,5 +1,24 @@
 # Settings and process status troubleshooting
 
+## Unknown Proton connection state during Close both apps
+
+The older disconnect prototype required exact English Protected/Unprotected
+text and stopped on the first unrecognized snapshot. A Home screen that was
+still loading, localized text, or Advanced Kill Switch wording could fail that
+check. This is a UI state-recognition error before Proton shutdown; it does not
+mean the Discord rules were written incorrectly.
+
+Extract the complete **Disconnect-before-close prototype 4** ZIP into a new
+folder and run its EXE. Step 1 now waits for the connection card and uses the
+unique visible, enabled Connect/Cancel/Disconnect control to identify state.
+It verifies two consecutive disconnected readings before normal Proton exit.
+
+If it still cannot verify the state, open Proton's Home screen, sign in if
+needed, resolve any dialogs, and retry step 1. Keep Proton at the same Windows
+privilege level as the updater. Persistent ambiguity stops the action and
+leaves Refresh locked while Proton is still running. See PROTOTYPE.md for the
+tested controls and limitations.
+
 ## Unsupported Proton settings format on a newly signed-in account
 
 Proton settings are saved locally on each PC. Signing in to the same account

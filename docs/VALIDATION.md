@@ -1,4 +1,18 @@
-# Interface validation — November 19, 2026
+# Interface validation — December 11, 2026
+
+Prototype 4 adds state tests for translated/blank/lagging titles, Advanced Kill
+Switch wording, missing/hidden/disabled controls, conflicting actions, incorrect
+control types, bounded timeout feedback, initial loading, replaced UI elements,
+and transient unknown snapshots during disconnection. Completion requires two
+consecutive Disconnected samples. All tests use synthetic UI objects; they do
+not disconnect live clients. A read-only inspection of the installed Proton
+5.1.10 Home screen found ProtectionTitle and ConnectionCardDisconnectButton.
+The historical failure's exact UI state was not captured, and live disconnection
+with the revised code and VPN traffic routing have not been tested.
+
+The complete Windows PowerShell 5.1 build/test runner passed for prototype 4:
+GUI policy/rendering, first-launch setup transactions, process/worker guards,
+normal app launches and timing, settings preservation, and the UI state tests.
 
 Disconnect-before-close prototype 3 is rebuilt from main v20. Synthetic worker
 tests verify Discord closure before UI disconnection, then normal Proton

@@ -1,10 +1,12 @@
 # Anti-Janjanator 5000
 
-This branch builds **Disconnect-before-close prototype 3**, rebuilt from main
+This branch builds **Disconnect-before-close prototype 4**, rebuilt from main
 v20. Step 1 disconnects Proton through its interface before the normal client
 shutdown. Steps 2–4 use the main workflow. See [prototype details](docs/PROTOTYPE.md).
-The build outputs dist/Anti-Janjanator-5000-Disconnect-Prototype-3 and
-dist/Anti-Janjanator-5000-Disconnect-Prototype-3.zip.
+Prototype 4 waits for the connection card to load and recognizes its buttons
+without depending on English status text.
+The build outputs dist/Anti-Janjanator-5000-Disconnect-Prototype-4 and
+dist/Anti-Janjanator-5000-Disconnect-Prototype-4.zip.
 
 A portable Windows app that refreshes Discord executable paths in Proton VPN's
 Split Tunneling **Included apps** after Discord updates.
@@ -57,12 +59,12 @@ Failed or canceled setup remains pending for a later launch. See
 With Git for Windows installed, run this in Windows PowerShell:
 
 ```powershell
-irm https://raw.githubusercontent.com/Billy364/Anti-Janjanator-5000-repo/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/Billy364/Anti-Janjanator-5000-repo/prototype/proton-ui-automation/install.ps1 | iex
 ```
 
 This downloads and executes the bootstrap script. It clones into
-`Downloads\Anti-Janjanator-5000` (using Windows' configured Downloads folder), builds using Windows
-PowerShell 5.1 and .NET Framework, and creates **Anti-Janjanator 5000** on your Desktop (including a redirected/OneDrive Desktop). Open the
+`Downloads\Anti-Janjanator-5000-Disconnect-Prototype-4` (using Windows' configured Downloads folder), builds using Windows
+PowerShell 5.1 and .NET Framework, and creates **Anti-Janjanator 5000 UI Automation prototype** on your Desktop (including a redirected/OneDrive Desktop). Open the
 shortcut to launch the EXE when ready. The bootstrap does not launch the app,
 modify Proton settings, request administrator access, or change machine-wide
 execution policy. First launch of the app still performs the setup described above.
@@ -89,9 +91,10 @@ From Windows PowerShell in this repository:
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-Open `dist\Anti-Janjanator-5000\Anti-Janjanator 5000.exe`. Keep the generated
-folder together: the two PowerShell workers are needed at runtime. The build
-also creates `dist\Anti-Janjanator-5000-v20.zip` for sharing. Builds are unsigned.
+Open `dist\Anti-Janjanator-5000-Disconnect-Prototype-4\Anti-Janjanator 5000.exe`.
+Keep the generated folder together, including all three PowerShell scripts.
+The build also creates `dist\Anti-Janjanator-5000-Disconnect-Prototype-4.zip`
+for sharing. Builds are unsigned.
 
 ## Verify
 
